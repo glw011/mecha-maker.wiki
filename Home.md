@@ -1,1 +1,6 @@
-Welcome to the Mecha Maker wiki!
+# Welcome to the Mecha-Maker Owner's Manual!
+Mecha-Maker is a senior design project with the purpose of teaching people the basics of robotics in a fun and easy to understand way, to bring people into it without them having any prior knowledge on the subject. It's an Unreal made game where the player will be able to design a robot, and use drag-and-drop code blocks to move their robot around different maps and complete various tasks.
+
+## Menus
+
+[Main Menu](
