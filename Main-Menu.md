@@ -1,5 +1,4 @@
 ## Main Menu Screen
-----
 > The screen was made by first creating a new widget blueprint named ```MainMenu``` and dragging in 1 canvas panel, 1 vertical box, 5 buttons (named: ```Play```, ```Settings```, ```Quit```, ```Developer```, and ```IDE (Dev)```), and 2 images.
 
 ### Vertical Box
@@ -19,3 +18,6 @@
 > The ```Event Construct``` was set to show mouse cursor, set input mode UI only, and load the user settings.
 
 > Each button was set to ```OnClicked``` remove self from parent, create (screen the button leads to) widget, and add to viewport. With the exception of ```Quit``` which was set directly to Quit Game.  
+
+## Menu Mode
+> sifafbaf
