@@ -1,3 +1,6 @@
+# Main Menu Level
+> To start a new level name ```MainMenuMap``` was created. The only thing changed from the base creation of this was ```GameMode Override = MenuMode```.
+
 ## Main Menu Screen
 > The screen was made by first creating a new widget blueprint named ```MainMenu``` and dragging in 1 canvas panel, 1 vertical box, 5 buttons (named: ```Play```, ```Settings```, ```Quit```, ```Developer```, and ```IDE (Dev)```), and 2 images.
 
@@ -20,4 +23,4 @@
 > Each button was set to ```OnClicked``` remove self from parent, create (screen the button leads to) widget, and add to viewport. With the exception of ```Quit``` which was set directly to Quit Game.  
 
 ## Menu Mode
-> sifafbaf
+> In order for the menu to actually show itself, a Blueprint Class set to ```Game Mode Base```, named ```MenuMode``` was made. The only thing changed in this file was ```Default Pawn Class = None```. This is used for all menus.
