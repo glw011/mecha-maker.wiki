@@ -1,5 +1,5 @@
 ## Play Menu Screen
-> This screen was made by dragging out 1 canvas panel, 1 horizontal box, 1 vertical box, 5 buttons (```Puzzles```, ```Time Trials```, ```Sandbox```, ```Robot Config```, and ```Back```), 5 text boxes, and 1 image.
+> This screen was made by first creating a new widget blueprint named ```PlayMenu``` and dragging out 1 canvas panel, 1 horizontal box, 1 vertical box, 5 buttons (```Puzzles```, ```Time Trials```, ```Sandbox```, ```Robot Config```, and ```Back```), 5 text boxes, and 1 image.
 
 ### Horizontal Box
 > The horizontal box was anchored to the Top Middle of the canvas panel with the constraints: ```Pos. X = 0, Pos. Y = 95```, ```Size X = 1000, Size Y = 175```, ```Align. X = 0.5, Align. Y = 0```.
