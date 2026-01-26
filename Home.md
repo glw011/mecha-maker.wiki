@@ -11,7 +11,7 @@ Mecha-Maker is a senior design project with the purpose of teaching people the b
 [Puzzle]
 
 ### Settings
-[Settings Menu] (https://github.com/glw011/mecha-maker/wiki/Settings-Menu)
+[Settings Menu](https://github.com/glw011/mecha-maker/wiki/Settings-Menu)
 
 [Audio]()
 
