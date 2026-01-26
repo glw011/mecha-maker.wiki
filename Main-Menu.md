@@ -15,9 +15,7 @@
 
 > Each button was then given the Styles: ```Normal = ChatButtonRect```, ```Hovered = ChatButtonRectHover```, ```Pressed = ChatButtonRectSelect```, each with ```Draw as = Image```.
 
-> Each button has a text box within them with the constraints: ```Horizontal Align. = Center```, ```Vertical Align. = Center```, ```Padding: Left = 4, Right = 4, Top = 9, Bottom = 9```, ```Font: Font Family = Anta-Regular, Size = 40```. 
-
-**To keep the documentation shorter, this particular setup will be called the ```Button Text``` setup. In the other pages this is what it will be referred to as.**
+> Each button has a text box within them with the constraints: **```Horizontal Align. = Center```, ```Vertical Align. = Center```, ```Padding: Left = 4, Right = 4, Top = 9, Bottom = 9```, ```Font: Font Family = Anta-Regular, Size = 40```(To keep things shorter in the other pages this will be referred to as the ```Button Text`` setup).**
 
 ### Images
 > The images used were: ```Brush = ChatMainMenu``` (set to fill the entire canvas) and ```Brush = ChatMenuLogo``` (set to top middle). Both with ```ZOrder = -1``` to allow the buttons to lie on top of them.
