@@ -13,7 +13,7 @@
 ### Buttons
 > All five buttons were placed within the vertical box with the following constraints: ```Size = Auto```, ```Horizontal Align. = Fill```, ```Vertical Align. = Fill```, and ```Padding: Left = 100 Right = 100 Bottom = 65```. Additionally, the ```Play``` button has ```Padding: Top = 65``` so that it was not just pressed against the top of the box.
 
-> Each button was then given the Styles: ```Normal = ChatButtonRect```, ```Hovered = ChatButtonRectHover```, ```Pressed = ChatButtonRectSelect```, each with ```Draw as = Image```.
+> Each button was then given the Styles: ```Normal = ChatButtonRect```, ```Hovered = ChatButtonRectHover```, ```Pressed = ChatButtonRectSelect```, each with ```Draw as = Image``` (This will be called the ```Button Styles``` in other pages).
 
 > Each button has a text box within them with the constraints: **```Horizontal Align. = Center```, ```Vertical Align. = Center```, ```Padding: Left = 4, Right = 4, Top = 9, Bottom = 9```, ```Font: Font Family = Anta-Regular, Size = 40```(To keep things shorter in the other pages this will be referred to as the ```Button Text`` setup).**
 
