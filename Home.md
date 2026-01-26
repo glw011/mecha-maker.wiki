@@ -5,4 +5,18 @@ Mecha-Maker is a senior design project with the purpose of teaching people the b
 
 [Main Menu](https://github.com/glw011/mecha-maker/wiki/Main-Menu)
 
+### Play
 [Play Menu](https://github.com/glw011/mecha-maker/wiki/Play-Menu)
+
+[Puzzle]
+
+### Settings
+[Settings Menu] (https://github.com/glw011/mecha-maker/wiki/Settings-Menu)
+
+[Audio]()
+
+[Video]()
+
+[Controls]()
+
+[Credits]()
