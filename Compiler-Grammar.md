@@ -1,6 +1,6 @@
-###### GRAMMAR                        
-'
-<program> ::= <instructions> "\nENDPROG\n"
+#### GRAMMAR                        
+
+> <program> ::= <instructions> "\nENDPROG\n"
 
 <instructions> ::= <instructions> <statement> | <statement>
 		 
