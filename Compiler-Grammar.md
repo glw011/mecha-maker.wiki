@@ -1,6 +1,6 @@
 #### GRAMMAR                        
-
-> <program> ::= <instructions> "\nENDPROG\n"
+''' Root
+<program> ::= <instructions> "\nENDPROG\n"
 
 <instructions> ::= <instructions> <statement> | <statement>
 		 
@@ -16,7 +16,7 @@
 				  | <fdef_stmt> 
 				  | <condtnl_stmt>
 
-'
+'''
 /*    SIMPLE STATEMENTS		*/ 
 
 <assign_stmt> ::= <id> " = " <exp>
