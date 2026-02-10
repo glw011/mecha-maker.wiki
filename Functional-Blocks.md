@@ -1,5 +1,5 @@
 # Pre-Setup
-> Before the code blocks were made, 2 files were made: the Structure ```FCommands``` and the Enumeration ```TestEnum```. ```FCommands``` has 2 variables, Type (tied to TestEnum) and Value (float). ```TestEnum``` has 4 Enums ```Forward```, ```Left```, ```Back```, ```Right```.
+> Before the code blocks were made, 3 files were made: the Structure ```FCommands```, the Enumeration ```TestEnum```, and the Blueprint Class (drag-drop) ```DDO_CodeBlock```. ```FCommands``` has 2 variables, Type (tied to TestEnum) and Value (float). ```TestEnum``` has 4 Enums ```Forward```, ```Left```, ```Back```, ```Right```. ```DDO_CodeBlock``` contains only 1 variable ```BlockInstance``` connected to the Instance block.
 
 # Creating the Code Blocks
 > To create 1 drag-and-droppable code block, 2 files had to be made: 1 Widget Blueprint for the ```BlockInstance``` and 1 for the ```(Instruction)Pal```. The instance only needs to be made once, it can be used for each different instruction as long as they have the same texture. However there needs to be a new "pal" for every instruction. As of 2/4/26, 4 blocks have been made: ```MoveForward```, ```MoveBackward```, ```TurnRight```, and ```TurnLeft```.
