@@ -25,6 +25,6 @@ Mecha-Maker is a senior design project with the purpose of teaching people the b
 [(Temporary) Tank Drive](https://github.com/glw011/mecha-maker/wiki/TempTankDrive)
 
 ### User Programming
-[Functional Blocks](https://github.com/glw011/mecha-maker/wiki/Code-Blocks)
+[Functional Blocks](https://github.com/glw011/mecha-maker/wiki/Functional-Blocks)
 
 [Running the Code](https://github.com/glw011/mecha-maker/wiki/Running-the-Code)
