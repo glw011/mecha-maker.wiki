@@ -16,6 +16,9 @@
 <img width="327" height="103" alt="VarsPalette" src="https://github.com/user-attachments/assets/5dfede37-4468-4ce6-adc1-9bcbb4ad08d7" />
 
 > as well as the 2 functions ```OnDragDetected``` and ```OnMouseButtonDown```:
-<img width="1236" height="310" alt="On
-<img width="1201" height="415" alt="OnMouseDown" src="https://github.com/user-attachments/assets/9d0e4fff-3eb0-4839-b8a4-1d727672dd5b" />
-DragDetected" src="https://github.com/user-attachments/assets/5348fe95-1c7a-4cbf-bc5d-5cdfa811b3d1" />
+<img width="1236" height="310" alt="OnDragDetected" src="https://github.com/user-attachments/assets/5348fe95-1c7a-4cbf-bc5d-5cdfa811b3d1" />
+<img width="1201" height="415" alt="OnMouseDown" src="https://github.com/user-attachments/assets/be6dde82-8720-4e8f-8364-066c73850f6f" />
+
+> This Pal is where the instructions are stored, so for ```MoveForward```: ```PaletteCommandType = Forward``` and ```PaletteValue = 200``` to tell the character to move forward 200 units.
+
+#
