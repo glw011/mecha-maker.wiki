@@ -28,3 +28,6 @@ Mecha-Maker is a senior design project with the purpose of teaching people the b
 [Functional Blocks](https://github.com/glw011/mecha-maker/wiki/Functional-Blocks)
 
 [Running the Code](https://github.com/glw011/mecha-maker/wiki/Running-the-Code)
+
+### Maps
+[Test Maze Map](https://github.com/glw011/mecha-maker/wiki/Testing-Maze-Map)
