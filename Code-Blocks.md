@@ -6,5 +6,6 @@
 
 > The ```BlockInstance``` has 3 variables within it:
 <img width="317" height="122" alt="VariablesInstance" src="https://github.com/user-attachments/assets/fccb35db-05e2-4595-989a-108c23fbd634" />
+
 as well as 1 function ```GetText``` that allows the TextBox to change what it says depending on what instruction it represents:
-<img width="862" height="591" alt="GetText" src="https://github.com/user-attachments/assets/4e5e26ad-1d44-47f3-9796-406d0bc923d4" />
+<img width="500" height="344" alt="GetText" src="https://github.com/user-attachments/assets/4e5e26ad-1d44-47f3-9796-406d0bc923d4" />
