@@ -2,3 +2,11 @@
 > The ```HUD_Man_IDE``` is a basic HUD Manager that ties all of the Widget Blueprints used to make the IDE together. It also contains the "Back" button and the "Play" button with the following setups: 
 <img width="665" height="206" alt="DeleteBlock" src="https://github.com/user-attachments/assets/4aa75153-abd4-4d23-9bac-e1992057145b" />
 <img width="1405" height="288" alt="Play" src="https://github.com/user-attachments/assets/f8620eed-9f06-410a-961a-4bfb291f739d" />
+
+# Program Area
+> One of the blueprints the HUD Manager contains is ```ProgramArea```. This only consists of 1 vertical box, but it holds the logic that drops the block into it and gets all of the commands. To do this it has 2 variables and 4 fucntions: 
+<img width="323" height="72" alt="Vars" src="https://github.com/user-attachments/assets/f20328df-9315-47db-ba4f-323f37aa0b3e" />
+<img width="1134" height="491" alt="GetCommands" src="https://github.com/user-attachments/assets/abab7df4-745d-4113-ac69-274448c9ecba" />
+<img width="977" height="375" alt="OnDragOver" src="https://github.com/user-attachments/assets/2fa4dcbf-7284-4ff5-b441-fb725fa04ed1" />
+<img width="884" height="346" alt="OnDrop" src="https://github.com/user-attachments/assets/bedb3b5a-847d-4e98-bf2a-6cb122038f81" />
+<img width="1305" height="475" alt="RemoveBlock" src="https://github.com/user-attachments/assets/6e62f675-453f-4ce5-8146-37dec59dd40d" />
