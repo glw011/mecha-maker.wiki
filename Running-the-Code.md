@@ -20,3 +20,7 @@
 <img width="1125" height="497" alt="StartExecution" src="https://github.com/user-attachments/assets/086097f4-c397-4dad-8f06-b6ba6fdd5d52" />
 <img width="769" height="295" alt="MoveForward" src="https://github.com/user-attachments/assets/79163527-9157-4f49-8ef3-15a5e7e55516" />
 
+> Once it gets to "StartMoveForward", "StartTurnLeft", etc... it switches to the main event graph of the Character and runs the respective command (Backward and TurnRight are the same as Forward and TurnLeft, the values are just reversed):
+<img width="1116" height="411" alt="MoveForwardCode" src="https://github.com/user-attachments/assets/d4ed0f43-03e8-4864-a2d0-702411cde483" />
+<img width="1413" height="416" alt="TurnLeft" src="https://github.com/user-attachments/assets/f7c45569-cf3e-42fd-b59a-6e061c212f96" />
+
