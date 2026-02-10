@@ -1,4 +1,8 @@
-# Creating the Code Blocks
----
+## Creating the Code Blocks
+> To create 1 drag-and-droppable code block, 2 files had to be made: 1 Widget Blueprint for the ```BlockInstance``` and 1 for the ```(Instruction)Pal```. The instance only needs to be made once, it can be used for each different instruction as long as they have the same texture. However there needs to be a new "pal" for every instruction. As of 2/4/26, 4 blocks have been made: ```MoveForward```, ```MoveBackward```, ```TurnRight```, and ```TurnLeft```.
 
-<img width="621" height="618" alt="Maze" src="https://github.com/user-attachments/assets/73dfe8d2-8a12-487d-8568-70f0c6d9c4a8" />
+> As of 2/4/26, both the pal and the instance of these blocks are made with only a ```SizeBox```, ```Border```, and ```TextBox```.
+<img width="265" height="115" alt="Block" src="https://github.com/user-attachments/assets/a0d9a9fa-e330-424b-b0b2-13dfbe13ef26" />
+
+> The ```BlockInstance``` has 3 variables within it, along with 1 function:
+<img width="317" height="122" alt="VariablesInstance" src="https://github.com/user-attachments/assets/fccb35db-05e2-4595-989a-108c23fbd634" />
