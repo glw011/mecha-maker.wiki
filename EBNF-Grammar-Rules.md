@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Grammar Version _OUTDATED_!**
 > \- _This page defines `v0.1` of the **_APPL_ Grammar** in EBNF and needs to be updated..._
-> - Please refer to the [_APPL Syntax_](github.com/glw011/mecha-maker/wiki/APPL-Syntax) page for current version
+> - Please refer to the [_APPL Syntax_](https://github.com/glw011/mecha-maker/wiki/APPL-Syntax) page for current version
 
 
 ### _Root_
