@@ -1,3 +1,6 @@
+> [!Note]
+> This page is a work in progress
+
 # _APPL_ Syntax 
 
 ## What is _APPL_?
@@ -8,9 +11,6 @@
 - ***P***-rocedural 
 - ***P***-rogramming 
 - ***L***-anguage 
-
-> [!Note]
-> This page is a work in progress
 
 ## ANTLR Parsing Rules
 ```
