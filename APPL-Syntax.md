@@ -1,33 +1,39 @@
 > [!Note]
 > This page is a work in progress
 
-# _APPL_ Syntax 
+### FAQs
+---
 
-## What is _APPL_?
+#### **Q:** What is _APPL_?
 
-***APPL*** is a custom programming syntax being developed to allow users to define their robot's behavior in a language similar to ***C*** mixed with a dash of ***Python's*** syntactic sugar.    
+***APPL*** is a custom programming syntax being developed to allow users to define their robot's behavior using a simplified coding language with a syntactic structure based on the ***C*** family of languages. ***APPL*** simplifies this structure by removing type definitions and mixing in a dash of ***Python's*** syntactic sugar.
+
+#### **Q:** Why call it '_APPL_'?
+
+***APPL*** is actually an accidentally discovered acronym for...    
  
-- ***A***-lmost a 
+- ***A***-lmost 
 - ***P***-rocedural 
 - ***P***-rogramming 
-- ***L***-anguage 
+- ***L***-anguage
 
-## ANTLR Parsing Rules
+### _ANTLR_ Grammar 
+--- 
+#### _APPL_ Parser - _v0.5_
+
 ```
-// APPL-Parser v0.2
 main : ( statement )* EOF ;
 
 statement : assign SC
 	| fun_def
 	| conditional
 	| expr SC
-	| BREAK SC
 	| return SC
 	;
 
 assign : ID EQL expr ;
 
-fun_def : DEF ID LPAREN ( param_list )? RPAREN cblk ;
+fun_def : KW_DEF ID LPAREN ( param_list )? RPAREN cblk ;
 
 param_list : ID ( COMMA ID )* ;
 
@@ -37,67 +43,82 @@ conditional : if_else_stmt
 	| for_ea_loop
 	;
 	
-if_else_stmt : IF LPAREN expr RPAREN cblk ( ELSE else_blk )? ;
+if_else_stmt : KW_IF LPAREN expr RPAREN cblk ( else_blk )? ;
 
-else_blk : if_else_stmt
-	| cblk
-	;
+else_blk : KW_ELSE ( if_else_stmt | cblk ) ;
 
-while_loop : WHILE LPAREN expr RPAREN cblk ;
+while_loop : KW_WHILE LPAREN expr RPAREN cblk ;
 
-for_loop : FOR LPAREN assign SC expr SC iteratn RPAREN cblk ;
+for_loop : KW_FOR LPAREN assign SC expr SC iteratn RPAREN cblk ;
 
-iteratn : ID ( INCR | DECR )
-    | <assoc=right> ( INCR | DECR ) ID
-    | <assoc=right> ID POW_AUGOP expr
-    | ID augop expr
-    ;
-
-for_ea_loop : FOR EACH ID IN ID cblk ;
+// needs arrays then change 2nd 'ID' match with array rule having '| ID'
+for_ea_loop : KW_FOR KW_EACH ID KW_IN ID cblk ;
 
 cblk : LCRLYB ( statement )* RCRLYB ;
 
-return : RETURN expr ;
-
+return : KW_RETURN expr 
+    | KW_RETURN
+    ;
+	
 expr : fun_call
-	| expr INCR
-	| expr DECR
-	| <assoc=right> ( LGCL_NOT | NOT ) expr
-	| <assoc=right> INCR expr
-	| <assoc=right> DECR expr
-	| <assoc=right> expr POW expr
-	| expr MUL expr
-	| expr DIV expr
-	| expr INT_DIV expr
-	| expr MOD expr
-	| expr ADD expr
-	| expr SUB expr
-	| expr LT expr
-	| expr LTE expr
-	| expr GT expr
-	| expr GTE expr
-	| expr EQUAL expr
-	| expr NOT_EQUAL expr
-	| expr ( OR | LGCL_OR ) expr
-	| expr ( AND | LGCL_AND ) expr
-	| assign_expr
-	| <assoc=right> expr POW_AUGOP expr
-	| expr augop expr
-	| LPAREN expr RPAREN
-	| number
-	| bool
-	| ID
+    | operatn
+    | factor
+    ;
+	
+operatn : unary_oprtn
+    | binary_oprtn
+    ;
+    
+unary_oprtn : iteratn
+    | <assoc=right> prefx_unary_oprtn
+    ;
+    
+iteratn : factor ( INCR | DECR ) ;
+	
+prefx_unary_oprtn : negatn
+    | ( INCR | DECR ) factor ;
+    
+negatn : ( LGCL_NOT | KW_NOT ) factor ;
+
+binary_oprtn : arth_bin_op
+    | comparison
+    | factor ( KW_OR | LGCL_OR ) factor
+    | factor ( KW_AND | LGCL_AND ) factor
+    | aug_bin_op
+    ;
+    
+arth_bin_op : <assoc=right> factor POW factor
+    | factor MUL factor
+	| factor DIV factor
+	| factor INT_DIV factor
+	| factor MOD factor
+	| factor ADD factor
+	| factor SUB factor
 	;
 	
-assign_expr : LPAREN line_assign RPAREN ;
+comparison : factor LT factor
+    | factor LTE factor
+	| factor GT factor
+	| factor GTE factor
+	| factor EQUAL factor
+	| factor NOT_EQUAL factor
+	;
+	
+aug_bin_op : <assoc=right> factor POW_AUGOP factor
+	| factor augop factor
+    ;
 
-line_assign : assign ( COMMA assign )* SC ;
-
-augop	: MUL_AUGOP
+augop : MUL_AUGOP
 	| INTDIV_AUGOP
 	| DIV_AUGOP
 	| INCR_AUGOP
 	| DECR_AUGOP 
+	;
+	
+factor : LPAREN expr RPAREN
+	| number
+	| booln
+	| ID
 	;
 	
 fun_call : ID LPAREN ( arg_list )? RPAREN ;
@@ -106,59 +127,60 @@ arg_list : expr ( COMMA expr )* ;
 
 number : pos_num | neg_num ;
 
-pos_num : INT
-	| INT DOT INT
-	; 
+pos_num : INT | FLT ;
 
 neg_num : SUB pos_num ;
 
-bool : TRUE | FALSE ;
+booln : KW_TRUE | KW_FALSE ;
 	
 ```
 
-## ANTLR Lexing Rules
+### _APPL_ Lexer Tokens - _v0.5_
+---
+
+#### _Keywords_
 ```
-// APPL-Lexer v0.2
+KW_TRUE : 'true' ;
+KW_FALSE : 'false' ;
+KW_AND : 'and' ;
+KW_OR : 'or' ;
+KW_NOT : 'not' ;
+KW_RETURN : 'return' ;
+KW_IF : 'if' ;
+KW_ELSE : 'else' ;
+KW_SWITCH : 'switch' ;
+KW_CASE : 'case' ;
+KW_DFLT : 'default' ;
+KW_DEF : 'def' ;
+KW_CONT : 'continue' ;
+KW_BREAK : 'break' ;
+KW_FOR : 'for' ;
+KW_EACH : 'each' ;
+KW_IN : 'in' ;
+KW_WHILE : 'while' ;
+KW_TRY : 'try' ;
+KW_CATCH : 'catch' ;
+KW_PRINT : 'print' ;
+```
 
-// KEYWORDS
-TRUE : 'true' ;
-FALSE : 'false' ;
-AND : 'and' ;
-OR : 'or' ;
-NOT : 'not' ;
-RETURN : 'return' ;
-IF : 'if' ;
-ELSE : 'else' ;
-SWITCH : 'switch' ;
-CASE : 'case' ;
-DFLT : 'default' ;
-DEF : 'def' ;
-CONT : 'continue' ;
-BREAK : 'break' ;
-FOR : 'for' ;
-EACH : 'each' ;
-IN : 'in' ;
-WHILE : 'while' ;
-TRY : 'try' ;
-CATCH : 'catch' ;
-PRINT : 'print' ;
-
-
-// AUGASSIGN OPS
+#### _Aug-Assign_
+```
 POW_AUGOP : '**=' ;
 MUL_AUGOP : '*=' ;
 INTDIV_AUGOP : '//=' ;
 DIV_AUGOP : '/=' ;
 INCR_AUGOP : '+=' ;
 DECR_AUGOP : '-=' ;
+```
 
-
-//        ITER OPS
+#### _Iter Operators_
+```
 INCR : '++' ;
 DECR : '--' ;
+```
 
-
-//      SPECL SYMBOLS
+#### _Reserved Symbols_
+```
 COMMA : ',' ;
 SC : ';' ;
 DOT : '.' ;
@@ -168,9 +190,10 @@ LCRLYB : '{' ;
 RCRLYB : '}' ;
 LBRCKT : '[' ;
 RBRCKT : ']' ;
+```
 
-
-// ARITH OPS
+#### _Arithmetic Operators_
+```
 POW : '**' ;
 MUL : '*' ;
 INT_DIV : '//' ;
@@ -178,9 +201,10 @@ DIV : '/' ;
 MOD : '%' ;
 ADD : '+' ;
 SUB : '-' ;
+```
 
-
-// COMPARE/RELATION OPS
+#### _Relation Operators_
+```
 EQUAL : '==' ;
 NOT_EQUAL : '!=' ;
 LGCL_NOT : '!' ;
@@ -189,15 +213,27 @@ LT : '<' ;
 GTE : '>=' ;
 GT : '>' ;
 EQL : '=' ;
+```
 
-
-// LOGIC OPS
+#### _Logic Operators_
+```
 LGCL_OR : '||' ;
 LGCL_AND : '&&' ;
+```
 
+#### _Float/Integer_
+```
+FLT : [0-9]*'.'[0-9]+ ;
 INT : [0-9]+ ;
-ID : [a-zA-Z_][a-zA-Z_0-9]* ;
-WS : [ \t\n\r\f]+ -> skip ;
+```
 
+#### _Identifier_
+```
+ID : [a-zA-Z_][a-zA-Z_0-9]* ;
+```
+
+#### _Whitespace_
+```
+WS : [ \t\n\r\f]+ -> skip ;
 ```
  
