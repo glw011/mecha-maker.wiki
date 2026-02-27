@@ -3,7 +3,7 @@
 
 # Block Backend
 
-### Enums
+### _Namespace CodeBlocks_
 
 ```
 namespace CodeBlocks {
@@ -45,7 +45,7 @@ namespace CodeBlocks {
 }
 ```
 
-### 'Block' Class
+### _Block_ Class
 
 ##### Instanced Attributes
 * ```enum BlockType BlkType```
@@ -88,7 +88,7 @@ On the actual backend, this move would just require:
 - ```Block.addBlockToSlot(Block childBlock, int index)```
 - Method handling call to trigger onDropInto() blueprint method and calls: ```BlkSlots[index].setChildSlot(Block childBlock)```
 
-##### Methods:
+##### Methods
 * ```virtual Block.getContentStr()``` 
 Builds Block’s ContentStr by recursively descending/expanding its child nodes and getting their respective ContentStr strings to be used for constructing the parent’s ```Block.ContentStr;``` 
 
@@ -100,7 +100,7 @@ Builds Block’s ContentStr by recursively descending/expanding its child nodes 
      ```
 
 
-### BlockSlot class
+### _BlockSlot_ class
 
 ##### Instanced Attributes
 * ```enum BlockType[n] ChildTypes```
@@ -125,15 +125,15 @@ ChildSlot stores a reference to a Block instance that is dropped into the BlockS
 * ```clearChildSlot()```
 
 
-### MainBlock Class
-```class MainBlock : public Block```
+### _MainBlock_ Class
+```class MainBlock : Block```
 	
 ##### Instanced Attributes:
 * ```String SlotStr```
 * ```String EndStr```
 * ```String ProgramStr```
 
-There is 1 'main()' block/window which is the user’s representation of the program the robot will execute. On the backend, this is the MainBlock class, which inherits from the Block class, and serves as the root node of the program tree once parsing begins. 
+Just like there is 1 'main()' function containing a program's instructions, the MainBlock class is the backend equivalent of main block/window which has blocks dragged into it and is the user’s representation of the program the robot will execute. On the backend, this is the MainBlock class, which inherits from the Block class, and serves as the root node of the program tree once parsing begins. 
 
 There are a few key differences between it and the Block class, one is the addition of two String attributes: one named SlotStr, which is simply "{%s}", the other is EndStr and defined as "}". 
 
