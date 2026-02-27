@@ -135,10 +135,10 @@ booln : KW_TRUE | KW_FALSE ;
 	
 ```
 
-### _APPL_ Lexer Tokens - _v0.5_
+#### _APPL_ Lexer Tokens - _v0.5_
 ---
 
-#### _Keywords_
+##### _Keywords_
 ```
 KW_TRUE : 'true' ;
 KW_FALSE : 'false' ;
@@ -163,7 +163,7 @@ KW_CATCH : 'catch' ;
 KW_PRINT : 'print' ;
 ```
 
-#### _Aug-Assign_
+##### _Aug-Assign_
 ```
 POW_AUGOP : '**=' ;
 MUL_AUGOP : '*=' ;
@@ -173,13 +173,13 @@ INCR_AUGOP : '+=' ;
 DECR_AUGOP : '-=' ;
 ```
 
-#### _Iter Operators_
+##### _Iter Operators_
 ```
 INCR : '++' ;
 DECR : '--' ;
 ```
 
-#### _Reserved Symbols_
+##### _Reserved Symbols_
 ```
 COMMA : ',' ;
 SC : ';' ;
@@ -192,7 +192,7 @@ LBRCKT : '[' ;
 RBRCKT : ']' ;
 ```
 
-#### _Arithmetic Operators_
+##### _Arithmetic Operators_
 ```
 POW : '**' ;
 MUL : '*' ;
@@ -203,7 +203,7 @@ ADD : '+' ;
 SUB : '-' ;
 ```
 
-#### _Relation Operators_
+##### _Relation Operators_
 ```
 EQUAL : '==' ;
 NOT_EQUAL : '!=' ;
@@ -215,24 +215,24 @@ GT : '>' ;
 EQL : '=' ;
 ```
 
-#### _Logic Operators_
+##### _Logic Operators_
 ```
 LGCL_OR : '||' ;
 LGCL_AND : '&&' ;
 ```
 
-#### _Float/Integer_
+##### _Float/Integer_
 ```
 FLT : [0-9]*'.'[0-9]+ ;
 INT : [0-9]+ ;
 ```
 
-#### _Identifier_
+##### _Identifier_
 ```
 ID : [a-zA-Z_][a-zA-Z_0-9]* ;
 ```
 
-#### _Whitespace_
+##### _Whitespace_
 ```
 WS : [ \t\n\r\f]+ -> skip ;
 ```
