@@ -16,4 +16,4 @@ Once the button executing code is clicked within Unreal, the parsing process beg
 ##### For Any Syntax Errors Encountered While Parsing: 
 The line number and token are recorded so it can be provided to the user within the IDE as context for correcting their code
 ## _Parsing Flowchart_
-<img width="1400" height="845" alt="ParsingPipeling" src="https://github.com/user-attachments/assets/5492a9c1-62e3-423f-b019-05b3170777d2" />
+<img width="1200" height="725" alt="ParsingPipeling" src="https://github.com/user-attachments/assets/5492a9c1-62e3-423f-b019-05b3170777d2" />
