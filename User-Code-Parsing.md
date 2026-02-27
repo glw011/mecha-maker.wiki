@@ -13,7 +13,7 @@ Once the button executing code is clicked within Unreal, the parsing process beg
 
 
 
-##### For Any Syntax Errors Encountered While Parsing: 
-The line number and token are recorded so it can be provided to the user within the IDE as context for correcting their code
+##### Syntax Errors: 
+Any syntax errors are encountered during parsing, the line number, token and context are recorded and returned to the IDE so that it can be provided to the user as feedback to correct the code
 ## _Parsing Flowchart_
 <img width="1200" height="725" alt="ParsingPipeling" src="https://github.com/user-attachments/assets/5492a9c1-62e3-423f-b019-05b3170777d2" />
