@@ -1,0 +1,19 @@
+# **_Control Flow_**
+<img width="820" height="1051" alt="parsingcontrolflow" src="https://github.com/user-attachments/assets/6b8a88db-1179-49d2-aa3a-5a1d6e728562" />
+
+# _Parsing Pipeline_
+Once the button executing code is clicked within Unreal, the parsing process begins...
+- Code-Block Pre-Parse: Block backend recursively builds the equivalent code strings of the children nested within each block then combining those resulting strings according to the logic for that type of block. That block's string is then used in building its parent's string until the root program string is built containing the block structure's equivalent code as text (further detailed in Block Backend docs). 
+1. Program string is given to the ApplParser plugin within Unreal
+2. Plugin tokenizes program string using the ApplLang module containing the defined APPL grammar
+3. The ApplLang module of the plugin then parses the tokenized string and builds the Abstract Syntax Tree that will be used by the interpreter
+4. The interpreter then begins traversing the AST, performing operations as needed and passing terminal calls to the plugin's RobotInterface as they are encountered
+5. As RobotInterface is passed terminal calls, it makes those calls to the Blueprint Functions/Events, passing along with the other parameters passed to it from the interpreter
+6. These Blueprint Functions/Events used as terminal calls are the functions within Unreal which have been implemented to manipulate the robot within the current level
+
+
+
+##### For Any Syntax Errors Encountered While Parsing: 
+The line number and token are recorded so it can be provided to the user within the IDE as context for correcting their code
+## _Parsing Flowchart_
+<img width="1400" height="845" alt="ParsingPipeling" src="https://github.com/user-attachments/assets/5492a9c1-62e3-423f-b019-05b3170777d2" />
