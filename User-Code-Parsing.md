@@ -3,7 +3,9 @@
 
 # _Parsing Pipeline_
 Once the button executing code is clicked within Unreal, the parsing process begins...
-- Code-Block Pre-Parse: Block backend recursively builds the equivalent code strings of the children nested within each block then combining those resulting strings according to the logic for that type of block. That block's string is then used in building its parent's string until the root program string is built containing the block structure's equivalent code as text (further detailed in Block Backend docs). 
+##### Code Block Pre-Parsing
+When a user writes a program using Code-Blocks within the IDE, the blocks must be parsed based on the inherent structure of the blocks and a string created containing the equivalent code logic as text. This is handled by the block backend, which recursively builds these equivalent code strings for the children nested within each block before combining those strings according to the logic defined for that type of block. That block's resulting string is then used to construct its parent's string until the root program string is built containing the user's program logic as text code (further detailed in Block Backend docs).
+##### Text Parsing
 1. Program string is given to the ApplParser plugin within Unreal
 2. Plugin tokenizes program string using the ApplLang module containing the defined APPL grammar
 3. The ApplLang module of the plugin then parses the tokenized string and builds the Abstract Syntax Tree that will be used by the interpreter
