@@ -19,3 +19,24 @@ When a user writes a program using Code-Blocks within the IDE, the blocks must b
 Any syntax errors are encountered during parsing, the line number, token and context are recorded and returned to the IDE so that it can be provided to the user as feedback to correct the code
 ## _Parsing Flowchart_
 <img width="1200" height="725" alt="ParsingPipeling" src="https://github.com/user-attachments/assets/5492a9c1-62e3-423f-b019-05b3170777d2" />
+
+# Abstract Syntax Tree
+##### Appl Code Input
+Here is an example snippet of Appl code which consists of a 'function definition' that contains a nested 'if statement' within a 'for loop' followed by a return statement. The snippet ends with a simple call to the function 'foo' which was just defined.
+```
+def foo(param1, param2){
+    for(i=0; i<param2; i++){
+        if(i != 1){
+            param1 *= 10;
+        }
+    }
+    return param1;
+}
+
+foo(5, 10);
+```
+
+##### Resulting AST
+Here is the resulting AST produced by the parser, which is now ready to be traversed by the interpreter.
+<img width="1473" height="1456" alt="Screenshot from 2026-02-27 00-31-55" src="https://github.com/user-attachments/assets/376b8933-6b68-4b56-853c-bfebdba17b27" />
+
