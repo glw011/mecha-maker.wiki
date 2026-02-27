@@ -38,5 +38,6 @@ foo(5, 10);
 
 ##### Resulting AST
 Here is the resulting AST produced by the parser, which is now ready to be traversed by the interpreter.
+   
 <img width="1473" height="1456" alt="Screenshot from 2026-02-27 00-31-55" src="https://github.com/user-attachments/assets/376b8933-6b68-4b56-853c-bfebdba17b27" />
 
